@@ -21,17 +21,6 @@ nsis:
   uninstallDisplayName: ${productName}
   createDesktopShortcut: always
 mac:
-  # Signature "ad-hoc" (gratuite, sans compte Apple Developer).
-  # Sans elle, macOS affiche "RootPass est endommagé" sur les Mac Apple Silicon.
-  # Avec elle, macOS dit juste "développeur non identifié" -> ouvrable via
-  # Réglages Système > Confidentialité et sécurité > "Ouvrir quand même".
-  identity: '-'
-  hardenedRuntime: false
-  target:
-    - target: dmg
-      arch: arm64
-    - target: zip
-      arch: arm64
   entitlementsInherit: build/entitlements.mac.plist
   extendInfo:
     - NSCameraUsageDescription: Application requests access to the device's camera.
